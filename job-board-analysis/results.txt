@@ -1,0 +1,76 @@
+Raw rows: 1206
+
+=== CLEANING LOG ===
+- Removed 6 exact duplicate rows (same application_id, every field identical).
+- Standardised 9 work_mode values ('On-site', 'Hybrid', 'Remote') to lower-case labels.
+- 15 rows have a blank source; kept as 'unknown' (used in Q2/Q3, left out of Q1).
+- Checked and found fine: dates all within Jul-Sep 2026; steps 0-4; no negative reply times; funnel is consistent (every hire was interviewed, every interviewee shortlisted, every shortlisted applicant got a reply).
+- Flagged, not changed: 11 applicants shortlisted with 0 of 4 steps done; 5 reply times of 20+ days (max 32), all unpaid roles.
+Clean rows: 1200
+
+Hires per 100 by month applied (later months have had less time to reach a hire):
+  2026-07: 7.0  (n=398)
+  2026-08: 5.0  (n=382)
+  2026-09: 4.0  (n=420)
+
+=== Q1: hires per 100 applications, by source ===
+          hires  apps  per_100  ci_low  ci_high
+source                                         
+referral     13   121     10.7     6.4     17.5
+email        13   160      8.1     4.8     13.4
+search       25   439      5.7     3.9      8.3
+college       7   208      3.4     1.6      6.8
+social        6   257      2.3     1.1      5.0
+Chi-square test, hire rate differs across sources: p = 0.0036
+Referral vs search (2nd-biggest rate among large sources): Fisher p = 0.065
+
+By role category: hires / applications (per 100)
+source             college        email     referral       search      social
+role_category                                                                
+Data            0/34 (0.0)   1/33 (3.0)   1/21 (4.8)   6/81 (7.4)  2/45 (4.4)
+Design          2/30 (6.7)   2/27 (7.4)  3/13 (23.1)  5/47 (10.6)  1/32 (3.1)
+Finance         0/20 (0.0)   0/11 (0.0)    0/8 (0.0)   1/34 (2.9)  0/27 (0.0)
+Marketing       2/36 (5.6)  4/26 (15.4)  4/18 (22.2)   3/79 (3.8)  2/49 (4.1)
+Operations     3/15 (20.0)   1/19 (5.3)  2/18 (11.1)   3/52 (5.8)  0/33 (0.0)
+Software        0/73 (0.0)  5/44 (11.4)   3/43 (7.0)  7/146 (4.8)  1/71 (1.4)
+Top source per role: Data: search, Design: referral, Finance: too few hires, Marketing: referral, Operations: college, Software: email
+Hires per role category (total): Data 10, Design 13, Finance 1, Marketing 15, Operations 9, Software 16
+
+=== Q2: shortlist rate, all 4 steps vs fewer ===
+       shortlisted  apps  rate_%  ci_low  ci_high
+all_4                                            
+False           74   797     9.3     7.5     11.5
+True           195   403    48.4    43.5     53.3
+Gap: 39.1 percentage points; 5.2x as likely. Fisher p = 6.2e-51
+Shortlist rate by steps done:
+  0 steps: 8.5%  (n=129)
+  1 steps: 5.6%  (n=178)
+  2 steps: 8.9%  (n=248)
+  3 steps: 12.8%  (n=242)
+  4 steps: 48.4%  (n=403)
+Holds within every role category (all 4 vs fewer, %):
+all_4          False  True 
+role_category              
+Data            10.3   51.6
+Design           8.4   57.4
+Finance          7.7   47.4
+Marketing       10.4   52.3
+Operations      14.1   50.0
+Software         6.7   41.5
+
+=== Q3: reply speed and no-reply share, paid vs unpaid ===
+        apps  replied  median_days  mean_days  p75_days  replied_within_3d_pct  no_reply_pct  no_reply_ci_low  no_reply_ci_high
+pay                                                                                                                            
+paid     734      638          3.0        3.2       4.0                   56.0          13.1             10.8              15.7
+unpaid   466      328          7.0        7.6      10.0                   10.7          29.6             25.6              33.9
+No-reply gap: 16.5 pp (Fisher p = 3.7e-12); median reply 7 vs 3 days.
+Median days to first reply, by role (paid vs unpaid):
+pay            paid  unpaid
+role_category              
+Data            3.0     6.0
+Design          3.0     7.0
+Finance         2.0     6.5
+Marketing       3.0     6.0
+Operations      3.0     6.0
+Software        3.0     7.0
+No-reply share, applications from the last 2 weeks vs earlier: paid 14.0% vs 12.9%; unpaid 29.8% vs 29.6%
